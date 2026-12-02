@@ -1,10 +1,9 @@
-
-export interface TodoItem 
+export interface TodoItem
 {
-    id?: number; 
-    todo: string; 
-    done?: boolean; 
-    userN?: string; 
-    createdAt?: Date; 
-    updatedAt?: Date;
+   id?: number;
+   todo: string;
+   done?: boolean;
+   userN?: string;
+   createdAt?: Date;
+   updatedAt?: Date;
 }
