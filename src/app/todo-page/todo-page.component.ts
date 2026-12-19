@@ -93,6 +93,9 @@ export class TodoPageComponent
       }
    }
 
-
-
+  
+   handleDelete(id: number | undefined)
+   {
+      this.todos = this.todos.filter((x) => x.id !== id);
+   }
 }
