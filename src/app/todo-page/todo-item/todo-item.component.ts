@@ -56,6 +56,31 @@ export class TodoItemComponent
       }
    }
 
+  
+   handleDelete()
+   {
+      const todoItem = this.todoItem();
 
-
+      if (todoItem !== null)
+      {
+         this.restService.delete(todoItem)
+                         .subscribe({
+                                       next: (data) =>
+                                             {
+                                                console.log(data);
+                                             },
+                                       error: (err) =>
+                                              {
+                                                 this.toastrService.error("Error when deleting the to-do");
+                                              },
+                                       complete: () =>
+                                                {
+                                                   const todoItemValue = this.todoItem();
+                                                   this.toastrService.success(`To-do item "${todoItemValue?.todo}" deleted`,
+                                                                              `To-do deleted correctly`);
+                                                   this.delete.emit(todoItemValue?.id);
+                                                }
+                                    });
+      }
+   }
 }
